@@ -569,7 +569,7 @@
                         {products.map((p) => (
                           <div key={p.id} className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 flex items-center justify-between gap-4">
                             <div className="flex items-center gap-4">
-                              <img src={p.image} className="w-14 h-14 object-cover rounded-lg" />
+                              <img src={p.image} loading="lazy" className="w-14 h-14 object-cover rounded-lg" />
                               <div>
                                 <span className="text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">{p.volume}</span>
                                 <h4 className="font-bold text-white text-sm">{p.name}</h4>
