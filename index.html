@@ -194,7 +194,19 @@
             if (snapshot && !snapshot.empty) {
               let cloudProds = [];
               snapshot.forEach(doc => cloudProds.push({ id: doc.id, ...doc.data() }));
-              setProducts(cloudProds.filter(item => !item.image || item.image.startsWith('http')));
+              const safeProds = cloudProds.map(item => ({
+  ...item,
+  brand: String(item.brand || ''),
+  name: String(item.name || ''),
+  volume: String(item.volume || ''),
+  category: String(item.category || 'Hombre'),
+  price: Number(item.price) || 0,
+  oldPrice: Number(item.oldPrice) || 0,
+  image: typeof item.image === 'string' && item.image.startsWith('http') ? item.image : '',
+  notes: String(item.notes || ''),
+  badge: String(item.badge || '')
+}));
+setProducts(safeProds);
             }
           }, () => {});
 
