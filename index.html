@@ -194,7 +194,7 @@
             if (snapshot && !snapshot.empty) {
               let cloudProds = [];
               snapshot.forEach(doc => cloudProds.push({ id: doc.id, ...doc.data() }));
-              setProducts(cloudProds);
+              // setProducts(cloudProds);
             }
           }, () => {});
 
