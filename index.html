@@ -206,7 +206,7 @@
   notes: String(item.notes || ''),
   badge: String(item.badge || '')
 }));
-setProducts(safeProds);
+setProducts(safeProds.slice(0, 2));
             }
           }, () => {});
 
